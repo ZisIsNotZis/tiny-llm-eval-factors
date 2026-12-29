@@ -6,9 +6,11 @@
 
 *A reproducible workbench for measuring which factors actually move a local language model's benchmark score.*
 
-**Quantization width, model size, decoding protocol, scoring: one factor at a time, one SQLite database, and a report that a clean clone rebuilds byte for byte.**
+**[Download the offline deployment brief](https://github.com/ZisIsNotZis/tiny-llm-eval-factors/releases/download/brief-v1.0.0/deployment-brief.html)** · [Data notes](CHANGELOG.md) · [Feedback](https://github.com/ZisIsNotZis/tiny-llm-eval-factors/issues)
 
-Does a model really lose code ability when it drops from 6-bit to 4-bit? Does a vendor's recommended sampling preset help or destroy the run? Does KV-cache precision cost anything at 32k context? This repository answers questions of that shape with controlled panels, per-item artefacts and a generated report — every printed number is recomputed from `experiments.sqlite`, never typed into prose. It is research evidence, not a model release, and it does not claim that every planned comparison is finished: unknown, blocked and unmeasured results are kept distinct from zero and from a negative result.
+Open the file in a browser. On 200 BFCL tasks with prompt caching, Q4 passed 38 more tasks than Q2. After a four-batch cap the lead shrank to three tasks. A second example shows a scoring rule reversing a ranking. Run `python3 build_brief.py` from a clone to recompute both comparisons without a GPU or model. Collection has ended. The historical workbench follows.
+
+![Tool budgets and task completion](assets/brief.png)
 
 ## Quick start
 
@@ -121,24 +123,6 @@ Rules that are not negotiable when changing data: back up the database before an
 ## How to contribute
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). In short: a change that moves a number must bring the command that reproduces it and the check that would catch it going wrong; `./reproduce.sh` must exit 0 before a pull request is opened.
-
-## Roadmap
-
-**Implemented**
-
-- Seventeen research units closed, covering bit width, model size, model family, scheme/vendor, MoE allocation, KV cache, sampling, speculative decoding, thinking toggle, QAT, third-party quantization, diffusion decoding, per-language code, tool calling, partial credit, scoring validity and measurement infrastructure.
-- Delivered report: 22 sections / 87 figures, byte-identically rebuildable from `experiments.sqlite` in a clean clone.
-- Milestone `entry`: the two reader-facing route tables (`STATUS.md`, `FINDINGS.md`) point at nodes that exist, and the property is guarded by `checks/router_refs.py` with a 21-expectation negative control. Accepted on result revision `3287b76`.
-- 39 infrastructure checks, each paired with a control that proves it can fail; report inputs are drift-checked so a stale index is a hard failure rather than a warning.
-
-**Planned**
-
-- Three classes of *unmeasured*, already priced and registered but not resolved: blocked on VRAM (priced, not bought), gate-failed (this environment lacks the runtime), and not measurable here. They are registered as unmeasured, never as a low score.
-- Diffusion decoding (unit `a11`): the upstream gate lifted on 2026-10-27, no scores yet — the open work is to produce a controlled comparison or a reproduced gate.
-- Two accepted measurement limits, recorded rather than hidden: the table row key cannot hold `top_k`, and the audit proves a value is present in the panel's multiset but not which cell each value came from.
-- The next research direction (buy more VRAM, or change the question) needs a human decision and is deliberately not decided inside the repo — it is stated as such in `STATUS.md`.
-
-Future vision: the same discipline — one factor, one panel, one artefact, one route from claim to evidence — extended to the factors that currently stop at a resource wall. The deliverable stays a report a stranger can rebuild, because a claim that cannot be rebuilt is not a measurement.
 
 ## License
 

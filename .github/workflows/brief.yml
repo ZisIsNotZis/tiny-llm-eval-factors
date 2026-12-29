@@ -1,0 +1,14 @@
+name: Recompute deployment brief
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 build_brief.py
+      - run: git diff --exit-code -- deployment-brief.html
+      - run: python3 checks/readme_counts.py

@@ -22,8 +22,8 @@
 ## Research execution rules
 1. No blind grid/random search.
 2. Always run weakest-point-first targeted experiments.
-3. Keep GPU occupied with highest-value run while analysis/design proceeds.
-4. Do not stop before clearing all questions/assumptions unless a hard external blocker exists.
+3. Collection is closed. No automatic runs, GPU work or retries.
+4. Recompute the public brief with python3 build_brief.py. Unidentified effects remain unknown.
 5. Do not modify existing open source projects unless absolutely required.
 6. Prefer passing sampling parameters directly to llama-server/runtime instead of patching project code.
 7. Run evaluations in the background and check progress timely; avoid foreground waits that can stall indefinitely.
