@@ -4,11 +4,13 @@
 
 # tiny-llm-eval-factors
 
-*A reproducible workbench for measuring which factors actually move a local language model's benchmark score.*
+*Controlled end-to-end measurement of how the model itself (architecture / version / size / activation size), quantization (provider / scheme / configuration) and every runtime parameter move the final score of local language models on real agentic benchmarks — multiple task types, multiple difficulties.*
 
 **[Download the offline deployment brief](https://github.com/ZisIsNotZis/tiny-llm-eval-factors/releases/download/brief-v1.0.0/deployment-brief.html)** · [Data notes](CHANGELOG.md) · [Feedback](https://github.com/ZisIsNotZis/tiny-llm-eval-factors/issues)
 
 Open the file in a browser. On 200 BFCL tasks with prompt caching, Q4 passed 38 more tasks than Q2. After a four-batch cap the lead shrank to three tasks. A second example shows a scoring rule reversing a ranking. Run `python3 build_brief.py` from a clone to recompute both comparisons without a GPU or model. Collection has ended. The historical workbench follows.
+
+These are examples from the first delivered report, which is a partial slice of the goal above: its measured data is dominated by short, code-style tasks, and long-run agentic benchmarks plus several factor axes (architecture net effect, version/generation, activation size) are not yet covered — unmeasured is not zero.
 
 ![Tool budgets and task completion](assets/brief.png)
 

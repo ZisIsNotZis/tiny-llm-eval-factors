@@ -4,11 +4,13 @@
 
 # tiny-llm-eval-factors
 
-*一个可复现的测量台：量清楚到底是哪个因子在动本地语言模型的基准分。*
+*受控的端到端测量工程：在模型本身（架构 / 版本 / 规模 / 激活规模）、量化（provider / 风格 / 配置）与全部运行时参数之下，量清楚它们对本地语言模型在真实 agentic 基准（多种类型、多种难度）上最终跑分的影响。*
 
 **[下载离线部署简报](https://github.com/ZisIsNotZis/tiny-llm-eval-factors/releases/download/brief-v1.0.0/deployment-brief.html)** · [数据说明](CHANGELOG.md) · [反馈](https://github.com/ZisIsNotZis/tiny-llm-eval-factors/issues)
 
 下载后用浏览器打开。相同 200 道 BFCL 多轮题上，开提示缓存时 Q4 比 Q2 多过 38 题。整题只允许四批工具调用时，只多过 3 题。第二个案例展示判分方式如何翻转选型。运行 `python3 build_brief.py` 可从已有成败记录复算，无需模型或 GPU。研究已收尾，以下为历史工作台。
+
+这些例子来自已交付的第一版报告，它只是上述目标的部分覆盖：已测数据以短 / 代码类任务为主，long-run agentic 基准与部分因素轴（架构净效应、版本/代、激活规模）尚未覆盖——未测不是 0。
 
 ![多轮任务预算与通过数](assets/brief.png)
 

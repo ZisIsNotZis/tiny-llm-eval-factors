@@ -4,7 +4,7 @@
 
 ## 它是什么
 
-一个可复现的本地语言模型推理因子测量工作台：量化、模型规模、解码协议与基准行为。数据 SSOT 是 `experiments.sqlite`；`report.html` 由 `make_report.py` 从库与入库派生索引生成、不得手改；方法与协议在 `docs/method/method.yaml`。
+三族自变量 X（模型本身：架构 / 版本 / 规模 / 激活规模；量化：provider / 风格 / 配置；运行时参数：全部）对真实 agentic 端到端基准（多种类型、多种难度）最终跑分的受控测量工程——这是项目存在的理由，不是量化研究。当前第一版报告只是这一目标的部分覆盖：已测数据以短 / 代码类任务为主，long-run agentic 基准与部分 X 轴尚未覆盖，未测不是 0。数据 SSOT 是 `experiments.sqlite`；`report.html` 由 `make_report.py` 从库与入库派生索引生成、不得手改；方法与协议在 `docs/method/method.yaml`。
 
 ## 当前状态
 
